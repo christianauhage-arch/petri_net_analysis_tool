@@ -1,0 +1,131 @@
+Nächste Schritte:
+
+
+DOD:
+
+	Dokumentation
+	Kontrolle mit Aufgabenstellung
+
+WICHTIG!!!
+Verändere den WopedParser, um fehlerhafte PNML-Dateien zu erkennen.
+	Drei gekennzeichnete Änderungen wurden durchgeführt!
+	Außerdem habe ich den leicht geänderten PNMLWopedParser in mein Projekt geladen.
+
+
+
+ERLEDIGT:
+	Grund-GUI
+	Sprachauswahl-Dialog
+	Parser
+	Grobe Datenstruktur
+	Darstellung der Petrinetze als Graph.
+	Petrinetz schalten!
+	Systeminfos!
+	Start-Markierungen
+	Neu laden
+	Erreichbarkeitsanalyse-Algorithmus
+	Erreichbarkeits-Grafik
+	Aktive Transitionen markieren
+	Beschriftung nochmal überarbeiten: (4|0|5|1|0|2|5)
+	Sich bei der Dateiauswahl die zuletzt gewählte Directory merken. Aber nicht über das Beenden das Programmes hinaus.
+	Textausgabe ausarbeiten: Text formatieren
+	Vor - und Zurückbutton
+	Statusleiste ergänzen: Wird die Anfangsmarkierung geändert, soll dies in der Statusleiste angezeigt werden.
+	Löschknopf für die Textausgabe.
+	Sammelanalyse: Zunächst Aufgabenstellung dazu lesen
+	Kommentierung für die Sammelanalyse machen.
+	Benennung der Knoten korrigieren.
+	Kein Name in der Sammelanalyse, sondern die IDs. Ansonsten ist die Sammelanalyse richtig!
+	Erweiterung des Analyse-EG durch Transitionen (Nur bei unbeschränkten Netzen wirklich nötig.)
+	Padding für die Graphendarstellung
+	Bei Reset soll der EG bleiben. Nur bei Markierungsänderungen löschen.
+	Färbeproblem beim m-Knoten.
+	Färbeproblem in pnml 114
+	Färbeproblem mit 117.
+	Nächsten Videotermin raussuchen.
+	Einfache Beschränktheitsanalyse ergänzen: Auch der Pfad von der Anfangsmarkierung zu m und m2. Erweiterbar durch das Schalten von Tranistionen im Petrinetz.
+	Beschriftung der Kanten im EG mit Id + NAME!
+	Lösche-EG-Button: EG wird gelöscht, Petrinetz auf aktuelle Anfangsmarkierung.
+	Interaktion vom EG zum Petrinetz.
+	TBar-button ergänzen
+	Statusleiste angepasst.
+	Alphabetisch Sortierung der Markierungen im AccessKnoten.
+	Bilder hinzufügen	
+	Tooltips
+	Dadurch, dass der Beispiel-Ordner nicht vorhanden ist, entsteht kein Problem.
+	Hilfe-Menü: unter Info ein Dialogfenster mit den Infos, die Anfangs in der Konsole ausgegeben werden.
+	PNML-Dateien validieren. Robustheit schaffen.
+	Knotengröße automatisch anpassen. Auch bei länger werdenen ReachabilityNodes.
+	Fehler bei Orangenen Kanten im EG 273 wegen Methode color.	
+	Threads für die MultiAnalysen bearbeiten. Felder des Controllers beachten.
+	TextArea scrollt jetzt bis nach unten.
+	Close-Buttons für die Tabs überarbeiten.
+	Spracheeinstellung erarbeiten.
+	Haken, um festzulegen, dass immer die Beschränkheitsanalyse gemacht werden soll.
+	Petrinetz-Kontrolle bei geladenen Netzen implementiert.
+	PetrinetImpl kann jetzt auch Kantengewichte verarbeiten.
+	Erst listener testen.
+	Zusammenspiele zwischen Normal und Editor: Welche Knöpfe müssen wirklich weg? Was soll möglich sein?
+	CheckForDoubleEdges prüfen.
+	Kantengewichte implementiert!
+	Müssen die Arc immer als letztes in einer Pnml-Datei kommen? Siehe PNMLParser 58. Thema erledigt. Wird nicht abgefangen!
+	PetrinetImpl.checkIdsForDuplikates testen, wenn der Editor soweit ist.
+	Markierung der Kanten behandeln.
+	Duplikatecheck getestet.
+	Cursor Formveränderung.
+	Editor:
+				Es soll in jedem Tab ein Netz entwickelt werden können.
+				Unter Datei:
+				Datei/Neu (automatisch Editor-Modus)
+				Datei/Speichern und Datei/Speichern unter...
+				JCheckbox Petrinetz editieren. (Alternative Toolbar erscheint oder verschwindet.)
+				
+				Auch bereits vorhandene Pnml-Netze sollen bearbeitbar sein.
+				Alles per Mausklick außer Namen und Ids.
+				Die Marken können ja bereits verändert werden.
+				Transitionen sollten hier nicht schaltbar sein.
+				Linksklick editieren eines Elementes mit Marke setzen (Toolbar), Id/Name setzen (Toolbar öffnet Dialog), löschen (Toolbar)(Kanten werden eventuell mitgelöscht).
+				Linkshalten ermöglicht verschieben.
+				Rechtsklick kann neues Element machen.
+				Toolbar neue Stelle
+				Toolbar Neue Transition
+				Toolbar Neue Kante
+				Cursor ändert hierfür die Form.
+				Für Transitionsnamen muss die Größe der Transition angepasst werden.
+
+				Vorgehen:
+					Buttons aufbauen. (Erledigt)
+					Model ausbauen (Erst überlegen, was notwendig ist!). WEITER AN DEN TRANSITIONEN ARBEITEN: ID ÄNDERN KÖNNEN. (Erledigt)
+						Kanten einfügen:
+							In Petrinet: KanteErgänzen(GraphItem source, GraphItem target); (Erledigt)
+					Elemente löschen. (Erledigt)
+					Koordinaten finden (vor allem bei neu).
+					GUI ausbauen und mit Model verbinden (Wie?, Erst nur für bereits vorhandene Dateien) (Erledigt)
+					Kontrolle des Netzes. (Erledigt)
+					Speichern erarbeiten. Speichertexte. (Erledigt)
+	
+Petrinetz-Kontrolle (Erledigt!):
+		Fragen:
+			Wo setzt das im Programm an?:
+				Innerhalb von PetrinetImpl bzw. Petrinet in den Funktionen, die das Petrinetz aufbauen.
+					Negative Markierungen werden gleich als 0 gesetzt.
+					Bei der Fertigstellung:
+						Kontrolle der Ids.
+						Korrektheit der Kanten.
+						Keine Identischen Koordinaten.
+			Wann ist ein Petrinetz illegal?:
+				Wenn Stelle auf Stelle oder Transition auf Transition.
+				Verlinkungen zu unbekannten Ids (Der Pnml-Reader zeigt nur teilweise an.)
+				Gleiche ids.
+				Unzusammenhängend stellt KEIN Problem dar und wird NICHT behandelt!
+				Negative Marken werden beim Setzen der Marken schon kontrolliert!
+				
+Ergebnisse der Beratung:
+	CSS-File eventuell auslagern, aber nicht unbedingt nötig.
+	
+Ergebnisse der 2. Video-Sitzung.
+	Semantisch korrekte, aber inhaltlich falsche pnmls. Z.B. Stelle folgt auf Stelle! Oder Graph unzusammenhängend. Zwei gleich gerichtete Kanten.
+	Also Kontroll-Mechanismus für die Petrinetze.
+	Datenstruktur mit JUnit testen.
+	
+	

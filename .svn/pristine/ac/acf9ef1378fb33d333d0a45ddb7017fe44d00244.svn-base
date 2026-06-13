@@ -1,0 +1,335 @@
+Screenshots auch zur Toolbar, um die Knöpfe zu erklären und den Wechsel in den Editor-Modus.
+
+
+Text zur Dokumentation
+
+Zusätzliche Features:
+	Zwei Sprachen
+	Sofort-Analyse
+	Namen und Gewichte für Kanten
+	Zusammenhängender Fehlerbericht bei Multi-Analyse
+	Fehlerausgabe per Dialog bei Single-Analyse
+	Single-Analyse zusätzlich mit Infos wie bei Multi-Analyse im Textfeld.
+	Zusatzfunktion bei den Vor- und Zurückpfeilen.
+	
+	
+Zusatzaufgaben:
+	Editor
+	Multidocumentinterface
+	
+	
+1. Einleitung
+2. ggf. Bedienungsanleitung (nur wenn zusätzliche Funktionalitäten implementiert wurden)
+3. Beschreibung der Programmstruktur
+4. Beschreibung des Beschränktheits-Algorithmus (Pseudocode und Erläuterungen)
+	
+	
+	
+BEDIENUNGSANLEITUNG FÜR ZUSÄTZLICHE FUNKTIONEN
+
+***
+Menü Einstellungen
+
+Das Menü Einstellungen erlaubt folgende Features:
+	Die Wahl zwischen deutscher und englischer Sprache.
+	Die Sofort-Analyse
+	Der Editor-Modus
+
+***
+Sofort-Analyse
+
+	Ist die Sofort-Analyse ausgewählt, wird bei jedem Öffnen einer pnml-Datei sofort die Beschränkheits-Analyse ausgeführt.
+	Dabei wird das Ergebnis nur im Textfeld und nicht im Dialog angezeigt. Dies erlaubt es z.B. auch, beim schnellen Durchschalten mittels Vor- oder Zurückpfeilen ohne weiteren
+	Klick die Beschränkheitsanalyse einzusehen.
+	Auch bei substanziellen Änderungen des Petrinetzes, z.B. Start-Markierungen oder Aktionen im Editor-Modus, wird das Petrinetz automatisch wieder analysiert.
+	Im Editor-Modus wird dadurch gut sichtbar, welche Auswirkungen das Löschen oder Hinzufügen von Elementen im Petrinetz auf die Beschränkheit hat.
+***
+
+Editor-Modus
+***
+Allgemeines Verhalten
+
+Unter dem Menü Einstellungen findet man die Checkbox, welche den Editor-Modus aktiviert.
+Dabei verändert sich die Toolbar. Einige Elemente verschwinden, andere kommen hinzu und wiederum andere bleiben oder verschieben sich. (Siehe Abb.)
+
+Ist kein Petrinetz geladen, so wird ein neues angelegt und im EG-Fenster erscheint der EG für ein leeres Netz.
+Bei substanziellen Veränderungen des Petrinetzes wird das EG-Fenster immer angepasst. Normalerweise wird der passende Startknoten angezeigt.
+Ist die Sofort-Analyse aktiviert, wird der partielle EG der Analyse gezeigt.
+Bei einer Veränderung der Id einer Stelle wird die alphabetische Reihenfolge der Stellen für die Benennung der Knoten des partiellen EG wiederhergestellt.
+Wird eine Datei geöffnet, wird ein nicht-gespeichertes Petrinetz verworfen und die geöffnete Datei kann im Editor-Modus bearbeitet werden.
+
+Ist bereits ein Petrinetz geladen, so wird dieses auf seine Start-Markierung zurückgeführt, das EG-Fenster entsprechend angepasst und die Bearbeitung kann beginnen.
+Eine eventuell durch den Nutzer markierte Stelle bleibt markiert.
+Wird dieses Netz nun schnell-gespeichert, wird die geladene Datei ohne Nachfrage überschrieben.
+
+Im Editor-Modus können keine Transitionen geschaltet werden.
+
+Ein neu angelegtes Netz trägt zunächst immer den Namen "Neu" (oder "New"). Erst beim Speichern kann ein anderer Name vergeben werden.
+Beim Zurückschalten aus dem Editor-Modus steht die volle Funktionalität der geforderten Kern-Aufgabenstellung zur Verfügung.
+(Aus diesem Grund hatte ich mich dafür entschieden, den Editor nicht voll eigenständig, sondern eingebettet in das Programm zu gestalten.)
+
+Editieren eines Petrinetzes
+
+Markierung von Graphen-Elementen des Petrinetzes durch den Nutzer
+
+Ohne eine Auswahl der Funktionen "Neue Stelle", "Neue Transition", "Neue Kante" oder "Kante markieren" können im Editor-Modus Stellen und Transitionen durch Linksklick
+markiert werden. Die Markierung wird durch eine rote Umrandung deutlich gemacht. Ein weiterer Klick auf das ausgewählte Element hebt die Markierung wieder auf.
+Um Kanten auszuwählen, muss zunächst der Button "Kante markieren" gedrückt werden. Danach muss im Petrinetz erst auf den Ursprungknoten und später auf den Zielknoten geklickt werden.
+Beide Aktionen werden im Textfeld dokumentiert. Die ausgewählte Kante wird rot gefärbt. Eine unmögliche Auswahl wird ebenfalls im Textfeld dokumentiert.
+Ein zweiter Klick auf den Ursprungsknoten hebt dessen Auswahl wieder auf.
+
+Editieren von ausgewählten Elementen
+
+Für das ausgewählte Element erscheinen Id und Name in den Text-Eingabefeldern der Toolbar. Dort können Name und Id auch durch Eintrag und Drücken der Enter-Taste editiert werden,
+wobei die Id auf Duplikat geprüft wird.
+Bei Stellen kann wie sonst auch die Markenanzahl verändert werden. 
+Bei Kanten kann das Kantengewicht verändert werden (aber nicht unter 1).
+Beides funktioniert mit dem grünen Plus- oder roten Minus-Button.
+
+Löschen eines Elementes
+
+Das Löschen eines Elementes ist möglich, indem man es zunächst markiert und dann auf den "Delete"-Button klickt.
+Bei Stellen und Transitonen verschwinden die anliegenden Kanten mit.
+
+Neue Elemente
+
+Stellen und Transitionen können hinzugefügt werden, indem man auf den entsprechenden Button klickt, um diese Funktion auszuwählen.
+Der Cursor übernimmt über dem View des Petrinetzes das Symbol des Buttons, um deutlich zu machen, welche Aktion gerade ausführbar ist.
+Ein Linksklick im View setzt das Element.
+Für eine neue Kante muss zunächst auf den "Neue Kante"-Button gedrückt werden, um diese Funktion auszuwählen.
+Das Hinzufügen geht genauso wie bei der Markierung einer Kante durch Klick auf den Ursprungs- und dann auf den Zielknoten.
+Verbotene Konstellationen werden im Textfeld dokumentiert.
+
+Die Funktionen "Neue Stelle", "Neue Transition", "Neue Kante" und "Kante markieren" bleiben solange aktiv, bis der entsprechende Button ein zweites Mal geklickt,
+eine andere dieser Funktionen ausgewählt, ein Rechtsklick im View des Petrinetzes ausgeführt, der Editor-Modus verlassen, ein neues Netz geladen oder ein anderer Tab 
+ausgewählt bzw. geöffnet wird.
+
+Besonderheit beim Speichern eines Petrinetzes
+
+Weil die Koordinaten bei Graphstream Fließkommazahlen sind und äußerst klein sein können, werden sie vor dem Speichern so angepasst, dass sie für pnml-Dateien
+geeignet sind. Genau genommen werden sie so verändert, dass der größte Abstand, der zwischen den Knoten des Graphen vorhanden ist, immer 1000 beträgt und die
+dazugehörigen Knoten die Koordinaten 100 bzw. 1100 haben (auf der X- oder Y-Achse, je nachdem, wo der Abstand am größten ist).
+***
+
+***
+Multiple Document Interface
+
+Mit einem Klick auf den "Neuer Tab"-Button öffnet sich ein neuer Tab. 
+Falls im zuvor geöffneten Tab der Editor-Modus aktiviert war, so bleibt dieser auch im neuen aktiv und es wird automatisch ein neues Petrinetz angelegt.
+Ansonsten sind die Fenster leer. 
+Beim Öffnen einer Datei in einem neu geöffneten Tab zeigt sich der Datei-Auswahl-Dialog zunächst immer im Beispielverzeichnis. 
+Jeder Tab merkt sich sein zuletzt geöffnetes Verzeichnis.
+***
+
+***
+Erweiterte Funktionalität für die Kanten des Petrinetzes
+
+Im Editor-Modus können Kanten des Petrinetzes mit Namen versehen werden.
+Auch können die Kantengewichte verändert werden, so dass z.B. eine Kante mit einem Gewicht von 2 entsprechend mehr Marken "transportiert" oder eine Transition
+mit einer Kante höheren Gewichts 1 + n im Vorbereich erst aktiviert ist, wenn die dazugehörige Stelle über die Markenanzahl 1 + n verfügt. 
+Doppelte Kanten hingegen sind verboten.
+***
+
+***
+Fehlerbehandlung
+
+Folgendes sieht dieses Programm als Fehler an:
+Id-Duplikate
+Unbekannte Ids
+Kanten zwischen zwei Stellen oder zwei Transitionen
+Doppelte Kanten
+Andere verbotene Kanten-Konstellationen
+Negative Markenanzahl auf einer Stelle
+Falsch formatierte pnml-Dateien
+
+Pnml-Dateien mit solchen Fehlern können nicht geöffnet werden und erzeugen ein Meldung per Dialog und im Textfeld.
+Treten solche Fehler in der Sammel-Analyse auf, werden die Fehlermeldungen zusammenhängend nach dem Ergebnis der Analyse im Textfeld ausgegeben.
+
+Weil Kantengewichte in dieser Programmieraufgabe ein zusätzliches Feature darstellen, werden Kantengewichte kleiner 1 zu 1 hin korrigiert.
+
+Unkritisch ist das Programm gegenüber Petrinetzen mit mehreren Graphen-Komponenten, weil dies die Praktikabilität des Editor-Modus beeinträchtigen würde.
+In diesem Fall könnte man z.B. keinen einzelnen Knoten setzen, um ihn anschließend mit dem Rest des Petrinetzes zu verbinden.
+
+Im Editor-Modus ist dafür gesorgt, dass die aufgezählten Fehler nicht auftreten können.
+***
+
+***
+Bei der Einzel-Analyse wird im Textfeld das Ergebnis mit Informationen wie bei der Sammel-Analyse ergänzt.
+***
+
+***
+Erweiterte Funktionalität der Buttons für das "schnelle Durchblättern" der Petrinetze
+
+Ist noch kein Netz geladen, so wird bei einem Klick auf den "Nächste PNML-Datei"-Button das alphabetisch erste Petrinetz im Ordner geladen.
+Bei einem Klick auf den "Vorige PNML-Datei"-Button wird entsprechend das alphabetisch letzte Netz geladen.
+
+Dies erlaubt ein noch schnelleres Durchblättern eines Ordners.
+***
+
+BESCHREIBUNG DER PROGRAMMSTRUKTUR
+
+Der Struktur des Programmes liegt das Model-View-Controller Entwurfsmuster zugrunde.
+Dieses Entwurfsmuster ist hier geeignet, weil zum Einen die Aufgabenstellung nach einer klaren Trennung zwischen der grafischen Darstellung durch die GraphStream-Bibliothek
+und den Datenstrukturen für Petrinetz und Erreichbarkeitsgraph verlangt, zum Anderen fordert die Fehlerbehandlung in den Petrinetzen und vor allem auch die ohne
+grafische Darstellung durchzuführende Sammel-Analyse nach gesonderten und effizienten Datenstrukturen im Hintergrund, welche durch ein separates Modell für Petrinetze
+und Erreichbarkeitsgraphen gut zu realisieren sind.
+
+***
+Modell
+
+Die Datenstrukuren des Modells sind getrennt in den Ordnern petri_model für die Petrinetze und reachability_model für die Erreichbarkeitsgraphen zu finden.
+
+Petrinetze werden durch die Klassen PetrinetImpl.java - basierend auf interfaces.Petrinet - Place.java, Transition.java und ModelEdge.java - die letzten drei
+erbend von interfaces.GraphItem - implementiert. Die abstrakte Klasse GraphItem stellt dabei schon einige Grundfunktionen wie Ids und Namen zur Verfügung
+und reduziert damit die Komplexität der Implementierung.
+PetrinetImpl.java stellt die Zusammenhänge zwischen Stellen (Place.java), Transitionen (Transition.java) und Kanten (ModelEdge.java) her.
+Die Klasse ErrorMessageObject.java ermöglicht ein effektives Erstellen und Sammeln von Fehlernachrichten, welche sich auf die Petrinetze und den zugrundeliegenden pnml-Dateien beziehen.
+
+Partielle Erreichbarkeitsgraphen werden durch die Klassen ReachabilityNode.java für die Knoten, ReachabilityEdge.java für die Kanten und ReachabilityGraph.java für den gesamten Graphen implementiert.
+ReachabilityNode.java kann neben einer Liste seiner direkten Nachfolgerknoten auch die Informationen darüber speichern, ob es sich bei dem Knoten um den Startknoten oder möglicherweise
+auch m bzw. m' (siehe Aufgabenstellung) handelt. ReachabilityGraph.java kann speichern, ob das Petrinetz beschränkt ist und gegebenenfalls auch die Darstellung des Pfades vom Startknoten
+nach m' als String.
+Diese Informationen erhält ein Erreichbarkeitsgraph, wenn er bei einer Beschränkheitsanalyse durch ein Object der Klasse PetriAnalysis.java erstellt wird.
+***
+
+***
+View
+
+Die grafische Umsetzung liegt in den Ordnern gui, icons und statics.
+Icons stellt die Bilder bereit. Statics.Strings enthält die allermeisten Strings und statics.CursorSet die verschiedenen Cursor für den Editor-Modus.
+Die Klasse OuterFrame.java bildet den äußeren Rahmen und enthält das Menü, die Toolbar - implementiert durch MenuBar.java und ToolBar.java - , die Statusleiste sowie
+das JTabbedPane, welches das Gerüst für das Mulitple Document Interface bildet. Die einzelnen Tabs werden durch die Klasse TabPanel.java implementiert.
+Im TabPanel realisiert die Klasse PetriGraph.java den View zur grafischen Darstellung der Petrinetze (PetrinetImpl.java) und ReachabilityGraphView den für die 
+partiellen Erreichbarkeitsgraphen (ReachabilityGraph.java). Die MouseListener für PetriGraph.java und ReachabilityGraphView.java sind PetriGraphListener.java und
+ReachabilityGraphListener.java.
+Im Ordner adapter sind einige Klassen zur Verbesserung der Übersichtlichkeit ausgelagert.
+***
+
+***
+Controller
+
+Die Kontroll-Einheiten des MVC-Model liegen im Ordner main.
+Die Klasse Controller.java bildet dabei den Kern. Um den Code übersichtlicher zu halten, sind aber einige Funktionalitäten in die Klassen PetriConnectReach.java und
+ToolBarConnectPetri.java ausgelagert. Dazu kommen noch die Klassen für das Parsing, welche im gleichnamigen Ordner untergebracht sind. (In das Programm importiert habe ich sie, 
+weil ich einige kleine Änderungen vorgenommen habe, um z.B. die Kantengewichte laden und speichern zu können.)
+PetriConnectReach.java sorgt für die Interaktionen grafischer und modellhafter Art zwischen Petrinetz und Erreichbarkeitsgraph.
+ToolBarConnectPetri.java organisiert das Zusammenspiel von Toolbar und Petrinetz im Editor-Modus und kommt damit dem am nächsten, was eine eigene Editor-Klasse wäre
+(Auf welche ich wegen der Einbettung des Editors verzichtet habe.).
+Petrinets_4187199_Auhage_Christian.java startet das Programm.
+
+
+BESCHREIBUNG DES BESCHRÄNKHEITS-ALGORITHMUS
+
+Der Erreichbarkeitsgraph (Im Pseudocode als eggraph bezeichnet) wird nach Art einer Tiefensuche rekursiv aufgebaut, wobei für die aktuelle Markierung alle aktivierten Transitionen nacheinander geschaltet werden
+und die neu enstandenen EgKnoten, falls sie noch nicht in eggraph sind, wiederum die Funktion analyze durchlaufen.
+Das Array pfad entspricht dabei dem aktuellen partiellen Zweig, auf dem sich die Tiefensuche gerade befindet. 
+
+Der Fall des unbeschränkten Petrinetzes:
+Die Funktion analyze prüft bei jeder Rekursion, ob ein neu hinzugekommener EgKnoten sich zu den EgKnoten im Array pfad wie m' zu m verhält. In diesem Fall bricht die Rekursion ab,
+wobei pfad dann den nach Aufgabenstellung geforderten Pfad vom Startknoten nach m' enthält. Das Array pfad enthält keine Kanten, 
+daher findet später ein Abgleich von pfad mit eggraph statt, um die entsprechenden Kanten in eggraph kennzeichnen zu können.
+
+Der Fall des beschränkten Petrinetzes:
+Falls das Petrinetz beschränkt ist, kann analyze nicht in einer Schleife enden, denn falls sie nach Schalten einer Transition auf einen bereits in eggraph enthaltenen Knoten trifft, wird lediglich eine Kante dorthin gelegt und 
+die Rekursion aber nicht fortgesetzt. Da alle möglichen Schaltfolgen durchgegangen werden, ist der EG jedoch vollständig.
+
+Die Analyse im Pseudocode mit weiteren Erläuterungen:
+
+	function BeschränkheitsAnalyse(Petrinetz petrinetz):
+		
+		{EgKnoten: Der Knoten eines EG, welcher die Markenanzahlen der Stellen des Petrinetzes bei einer speziellen Markierung enthält und durch sie identifiziert wird. Die Markierung kann aus dem EgKnoten zurückgewonnen werden.	
+		EGGraph: Eine Menge von EgKnoten und sie verbindende, gerichtete Kanten, wobei eine Kante zwei EgKnoten verbindet, 
+			falls die dem Zielknoten zugrundeliegende Petrinetz-Markierung eine Folge-Markierung der dem Ursprungsknoten zugrundeliegenden Petrinetz-Markierung ist.}
+			
+		pfad: array of EgKnoten;
+		
+		startknoten: EgKnoten;
+		
+		eggraph: EGGraph;
+		
+		Begin
+			{Start-Markierung des Petrinetzes herstellen.}
+			petrinetz.reset();
+			
+			startknoten := gewinne EgKnoten aus der Start-Markierung von petrinetz.
+			
+			{Das leere EGGraph-Objekt}
+			eggraph := new EGGraph();		
+			
+			pfad := new array of EgKnoten;
+			
+			{Die rekursive Analyse}
+			
+			analyze(startknoten, pfad, eggraph);
+		End.
+
+	
+function analyze(EGKnoten: egknoten, Pfad: pfad, EGGraph: eggraph): 
+	Begin
+		eggraph.add(egknoten);
+		if (prüfeAufM'(egknoten, pfad)):
+		Begin
+			{pfad vervollständigen}
+			pfad.add(egknoten);
+			{Dieses Petrinetz ist unbeschränkt; die Analyse damit abgeschlossen.}
+			eggraph.petrinetzUnbeschränkt =: true;
+			return;
+		End
+		
+		if(not pfadBeinhaltetKnoten(egknoten, pfad)):
+		Begin
+			{Die Prüfung auf m' hat bereits mit negativem Ergebnis stattgefunden, 
+			daher ist der Knoten hier noch nicht in pfad und wird hinzugefügt.
+			Falls sich auf diesem Pfad herausstellt, das das Petrinetz unbeschränkt ist, verbleibt der Knoten
+			in pfad, ansonsten wird er nach Prüfung der weiteren Verzweigungen (im Tiefensuchbaum) wieder aus 
+			pfad entfernt.}
+			path.add(egknoten);
+			{Nun werden alle aktivierten Transitionen des Petrinetzes der Reihe nach geschaltet,
+			um die Folge-Markierungen zu erhalten. Nach Verarbeitung einer jeden Folge-Markierung wird
+			die derzeitige, also die, die durch egknoten repräsentiert wird, wieder hergestellt.}
+			for(transition : petrinet.getTransitions()):
+			Begin
+				if(transition.aktiviert):
+				Begin
+					transition.schalten();
+					EGKnoten neuerEgknoten := gewinneEGKnotenAusAktuellerMarkierung(petrinet);
+					if(neuerEgknoten nicht im eggraph vorhanden):
+					Begin
+						Neue Kante von egknoten nach neuerEgknoten erzeugen;
+						{Rekursiver Aufruf. Erst dort wird neuerEgknoten dem eggraph hinzugefügt.}
+						analyze(neuerEgknoten, pfad, eggraph);
+					end					
+					else:
+					Begin
+						EGKnoten alterKnoten := EGKnoten, dessen zugrundeliegende Petrinetz-Markierung der von neuerEgknoten entspricht, aus eggraph heraussuchen;
+						Eine Kante von egknoten zu alterKnoten legen;
+					end
+					{Falls sich während der rekursiven Aufrufe das Petrinetz als unbeschränkt herausgestellt hat, beende den rekursiven Aufruf.}
+					if(eggraph.petrinetzUnbeschränkt = true):
+						return;
+					{Setze wieder auf die alte Markierung zurück, um mit der nächsten aktivierten Transition fortzufahren.}
+					petrinetz.markierung := gewinne Markierung aus egknoten;
+				end
+				{else: transition ist nicht aktiviert und kann übergangen werden, da über sie kein Folge-Markierung erreicht werden kann.}
+			end
+			{An dieser Stelle sind alle bei der egknoten entsprechenden Petrinetz-Markierung aktivierten Transitionen
+			rekursiv durchgegangen worden, ohne dass das Petrinetz sich als unbeschränkt herausgestellt hat. Daraus folgt, 
+			dass egknoten nicht Teil eines Pfades von start nach m' sein kann. Daher wird egknoten aus pfad entfernt.}
+			path.remove(egknoten);
+		end
+		{else: Kreis in pfad gefunden. egknoten wird oder wurde bereits behandelt. Hier darf daher weiter nichts geschehen.}
+	end.
+					
+			
+		
+	
+
+EINLEITUNG
+Ideen: Erläuterung, warum Einbettung Editor-Modus.
+
+
+
+
+
+
+
